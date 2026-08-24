@@ -33,7 +33,7 @@ const scenarios = [
       {
         label: 'Ask a friend if the account seems trustworthy before responding.',
         feedback:
-          'It’s wise to check with someone you trust, but avoid sharing personal details until you confirm the account is real.',
+          "It's wise to check with someone you trust, but avoid sharing personal details until you confirm the account is real.",
         safe: false,
       },
     ],
@@ -68,10 +68,10 @@ const scenarios = [
     id: 'scenario-c',
     title: 'Sharing Personal Information Online',
     description:
-      'A friend asks for your home address to send a surprise gift, but the conversation is happening in a public comment thread.',
+      "A friend asks for your home address to send a surprise gift, but the conversation is happening in a public comment thread.",
     choices: [
       {
-        label: 'Tell them you’ll share the address privately, not in the thread.',
+        label: "Tell them you'll share the address privately, not in the thread.",
         feedback:
           'Perfect. Keeping personal information out of public spaces helps protect your privacy.',
         safe: true,
@@ -79,7 +79,7 @@ const scenarios = [
       {
         label: 'Post the address in the thread so they can easily see it.',
         feedback:
-          'Sharing your address publicly can make it visible to people you don’t know and put your safety at risk.',
+          "Sharing your address publicly can make it visible to people you don't know and put your safety at risk.",
         safe: false,
       },
       {
@@ -142,10 +142,11 @@ export function InteractiveScenariosPage() {
   const progressPercentage = Math.round((progressCount / scenarios.length) * 100);
 
   const earnedBadges = useMemo(
-    () => badgeDefinitions.map((badge) => ({
-      ...badge,
-      earned: progressCount >= badge.threshold,
-    })),
+    () =>
+      badgeDefinitions.map((badge) => ({
+        ...badge,
+        earned: progressCount >= badge.threshold,
+      })),
     [progressCount]
   );
 
@@ -155,55 +156,53 @@ export function InteractiveScenariosPage() {
   };
 
   const handleContinue = () => {
-    if (!selectedChoice) {
-      return;
-    }
-
+    if (!selectedChoice) return;
     const scenarioId = currentScenario.id;
     if (!completedScenarios.includes(scenarioId)) {
       setCompletedScenarios((prev) => [...prev, scenarioId]);
       setLastCompleted(currentScenario.title);
     }
-
     const nextIndex = currentScenarioIndex + 1;
     if (nextIndex < scenarios.length) {
       setCurrentScenarioIndex(nextIndex);
       setSelectedChoice(null);
       setFeedback('');
-    } else {
-      setCurrentScenarioIndex(currentScenarioIndex);
     }
   };
 
   return (
-    <div className="space-y-20">
-      <section className="bg-background py-20 md:py-28">
+    <div className="space-y-20 bg-background transition-colors dark:bg-slate-950">
+      {/* ── Hero ── */}
+      <section className="bg-background py-20 transition-colors dark:bg-slate-950 md:py-28">
         <div className="container-base px-6 md:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] items-center">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="space-y-8">
-              <div className="inline-flex rounded-full bg-secondary/10 px-4 py-1 text-sm font-semibold text-secondary ring-1 ring-secondary/20">
+              <div className="inline-flex rounded-full bg-secondary/10 px-4 py-1 text-sm font-semibold text-secondary ring-1 ring-secondary/20 dark:bg-secondary/15 dark:ring-secondary/25">
                 Practice real decisions in a gentle learning flow
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-text-primary leading-tight">
+              <h1 className="text-4xl font-semibold leading-tight text-text-primary dark:text-slate-50 md:text-5xl lg:text-6xl">
                 Interactive Scenarios
               </h1>
-              <p className="max-w-2xl text-lg md:text-xl text-text-secondary leading-relaxed">
+              <p className="max-w-2xl text-lg leading-relaxed text-text-secondary dark:text-slate-300 md:text-xl">
                 Practice real-life digital situations in a safe environment.
               </p>
             </div>
-            <div className="rounded-[2rem] border border-border bg-white p-8 shadow-[0_30px_80px_rgba(124,92,252,0.12)]">
+
+            <div className="rounded-[2rem] border border-border bg-white p-8 shadow-[0_30px_80px_rgba(124,92,252,0.12)] transition-colors dark:border-slate-800 dark:bg-slate-900">
               <div className="space-y-6">
                 <div>
                   <p className="text-sm uppercase tracking-[0.24em] text-secondary">Progress Tracker</p>
-                  <p className="mt-3 text-3xl font-semibold text-text-primary">{progressPercentage}% Complete</p>
+                  <p className="mt-3 text-3xl font-semibold text-text-primary dark:text-slate-100">{progressPercentage}% Complete</p>
                 </div>
-                <div className="rounded-3xl bg-surface p-5">
-                  <p className="text-sm text-text-secondary">Completed scenarios</p>
-                  <p className="mt-2 text-xl font-semibold text-text-primary">{progressCount} of {scenarios.length}</p>
+                <div className="rounded-3xl bg-surface p-5 dark:bg-slate-800/60">
+                  <p className="text-sm text-text-secondary dark:text-slate-400">Completed scenarios</p>
+                  <p className="mt-2 text-xl font-semibold text-text-primary dark:text-slate-100">
+                    {progressCount} of {scenarios.length}
+                  </p>
                 </div>
-                <div className="rounded-3xl bg-surface p-5">
-                  <p className="text-sm text-text-secondary">Last completed</p>
-                  <p className="mt-2 text-lg font-semibold text-text-primary">{lastCompleted}</p>
+                <div className="rounded-3xl bg-surface p-5 dark:bg-slate-800/60">
+                  <p className="text-sm text-text-secondary dark:text-slate-400">Last completed</p>
+                  <p className="mt-2 text-lg font-semibold text-text-primary dark:text-slate-100">{lastCompleted}</p>
                 </div>
               </div>
             </div>
@@ -211,34 +210,50 @@ export function InteractiveScenariosPage() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-b from-white via-background to-background py-20 md:py-28">
+      {/* ── Categories ── */}
+      <section className="bg-gradient-to-b from-white via-background to-background py-20 transition-colors dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 md:py-28">
         <div className="container-base px-6 md:px-8">
-          <div className="mx-auto max-w-3xl text-center mb-12">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-secondary/70">Scenario Categories</p>
-            <h2 className="mt-4 text-3xl md:text-4xl font-semibold text-text-primary">Build skills across key digital safety topics</h2>
-            <p className="mt-4 text-lg text-text-secondary leading-relaxed">Explore categories that help you feel safer online in real conversations, posts, and messages.</p>
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-secondary/70 dark:text-secondary/80">
+              Scenario Categories
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold text-text-primary dark:text-slate-100 md:text-4xl">
+              Build skills across key digital safety topics
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-text-secondary dark:text-slate-300">
+              Explore categories that help you feel safer online in real conversations, posts, and messages.
+            </p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => (
-              <div key={category} className="rounded-[2rem] border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-                <p className="text-sm uppercase tracking-[0.24em] text-secondary/80">Category</p>
-                <h3 className="mt-4 text-xl font-semibold text-text-primary">{category}</h3>
+              <div
+                key={category}
+                className="rounded-[2rem] border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              >
+                <p className="text-sm uppercase tracking-[0.24em] text-secondary/80 dark:text-secondary/90">Category</p>
+                <h3 className="mt-4 text-xl font-semibold text-text-primary dark:text-slate-100">{category}</h3>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-background py-20 md:py-28">
+      {/* ── Scenario engine ── */}
+      <section className="bg-background py-20 transition-colors dark:bg-slate-950 md:py-28">
         <div className="container-base px-6 md:px-8">
-          <div className="grid gap-10 lg:grid-cols-[0.95fr_0.7fr] items-start">
+          <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_0.7fr]">
             <div className="space-y-8">
-              <div className="rounded-[2rem] border border-border bg-white p-8 shadow-[0_30px_80px_rgba(124,92,252,0.12)]">
+              <div className="rounded-[2rem] border border-border bg-white p-8 shadow-[0_30px_80px_rgba(124,92,252,0.12)] transition-colors dark:border-slate-800 dark:bg-slate-900">
                 <div className="space-y-4">
                   <p className="text-sm uppercase tracking-[0.24em] text-secondary">Scenario Engine</p>
-                  <h2 className="text-3xl font-semibold text-text-primary">{currentScenario.title}</h2>
-                  <p className="text-text-secondary leading-relaxed">{currentScenario.description}</p>
+                  <h2 className="text-3xl font-semibold text-text-primary dark:text-slate-100">
+                    {currentScenario.title}
+                  </h2>
+                  <p className="leading-relaxed text-text-secondary dark:text-slate-300">
+                    {currentScenario.description}
+                  </p>
                 </div>
+
                 <div className="mt-8 space-y-4">
                   {currentScenario.choices.map((choice) => (
                     <button
@@ -247,20 +262,26 @@ export function InteractiveScenariosPage() {
                       onClick={() => handleChoice(choice)}
                       className={`w-full rounded-[1.75rem] border p-5 text-left transition-all duration-200 ${
                         selectedChoice === choice.label
-                          ? 'border-primary bg-primary/10 text-text-primary'
-                          : 'border-border bg-surface text-text-secondary hover:border-primary/70 hover:bg-primary/5'
+                          ? 'border-primary bg-primary/10 text-text-primary dark:border-primary/60 dark:bg-primary/15 dark:text-slate-100'
+                          : 'border-border bg-surface text-text-secondary hover:border-primary/70 hover:bg-primary/5 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:border-primary/50 dark:hover:bg-primary/10'
                       }`}
                     >
                       <span className="text-base font-semibold">{choice.label}</span>
                     </button>
                   ))}
                 </div>
+
                 {feedback && (
-                  <div className="mt-8 rounded-[1.75rem] bg-secondary/10 p-6 text-text-primary shadow-sm">
-                    <p className="text-sm font-semibold uppercase tracking-[0.24em] text-secondary">Immediate Feedback</p>
-                    <p className="mt-3 text-base leading-relaxed">{feedback}</p>
+                  <div className="mt-8 rounded-[1.75rem] bg-secondary/10 p-6 shadow-sm dark:bg-secondary/15">
+                    <p className="text-sm font-semibold uppercase tracking-[0.24em] text-secondary">
+                      Immediate Feedback
+                    </p>
+                    <p className="mt-3 text-base leading-relaxed text-text-primary dark:text-slate-100">
+                      {feedback}
+                    </p>
                   </div>
                 )}
+
                 <div className="mt-8 flex justify-end">
                   <button
                     type="button"
@@ -273,40 +294,54 @@ export function InteractiveScenariosPage() {
                 </div>
               </div>
             </div>
+
             <aside className="space-y-6">
-              <div className="rounded-[2rem] border border-border bg-white p-6 shadow-sm">
-                <p className="text-sm uppercase tracking-[0.24em] text-secondary/80">Learning flow</p>
+              {/* Learning flow */}
+              <div className="rounded-[2rem] border border-border bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-sm uppercase tracking-[0.24em] text-secondary/80 dark:text-secondary/90">Learning flow</p>
                 <div className="mt-6 space-y-4">
-                  <div className="rounded-3xl bg-surface p-4">
-                    <p className="text-sm font-semibold text-text-primary">Step 1</p>
-                    <p className="mt-2 text-text-secondary">Read the situation and consider the safest response.</p>
-                  </div>
-                  <div className="rounded-3xl bg-surface p-4">
-                    <p className="text-sm font-semibold text-text-primary">Step 2</p>
-                    <p className="mt-2 text-text-secondary">Choose the option that protects your privacy and confidence.</p>
-                  </div>
-                  <div className="rounded-3xl bg-surface p-4">
-                    <p className="text-sm font-semibold text-text-primary">Step 3</p>
-                    <p className="mt-2 text-text-secondary">Read feedback and continue to the next scenario.</p>
-                  </div>
+                  {[
+                    { step: 'Step 1', text: 'Read the situation and consider the safest response.' },
+                    { step: 'Step 2', text: 'Choose the option that protects your privacy and confidence.' },
+                    { step: 'Step 3', text: 'Read feedback and continue to the next scenario.' },
+                  ].map(({ step, text }) => (
+                    <div key={step} className="rounded-3xl bg-surface p-4 dark:bg-slate-800/60">
+                      <p className="text-sm font-semibold text-text-primary dark:text-slate-100">{step}</p>
+                      <p className="mt-2 text-text-secondary dark:text-slate-300">{text}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="rounded-[2rem] border border-border bg-white p-6 shadow-sm">
-                <p className="text-sm uppercase tracking-[0.24em] text-secondary/80">Badges</p>
+
+              {/* Badges */}
+              <div className="rounded-[2rem] border border-border bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-sm uppercase tracking-[0.24em] text-secondary/80 dark:text-secondary/90">Badges</p>
                 <div className="mt-6 space-y-4">
                   {earnedBadges.map((badge) => (
                     <div
                       key={badge.key}
                       className={`rounded-3xl p-4 transition-all duration-200 ${
-                        badge.earned ? 'bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20' : 'bg-surface border border-border'
+                        badge.earned
+                          ? 'border border-primary/20 bg-gradient-to-r from-primary/10 to-secondary/10 dark:border-primary/25 dark:from-primary/15 dark:to-secondary/15'
+                          : 'border border-border bg-surface dark:border-slate-700 dark:bg-slate-800/50'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-4">
                         <div>
-                          <p className="text-base font-semibold text-text-primary">{badge.key}</p>
-                          <p className="mt-2 text-sm text-text-secondary">{badge.description}</p>
+                          <p className="text-base font-semibold text-text-primary dark:text-slate-100">
+                            {badge.key}
+                          </p>
+                          <p className="mt-2 text-sm text-text-secondary dark:text-slate-300">
+                            {badge.description}
+                          </p>
                         </div>
-                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.earned ? 'bg-primary text-white' : 'bg-text-secondary/10 text-text-secondary'}`}>
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                            badge.earned
+                              ? 'bg-primary text-white'
+                              : 'bg-slate-100 text-text-secondary dark:bg-slate-700 dark:text-slate-300'
+                          }`}
+                        >
                           {badge.earned ? 'Earned' : 'Locked'}
                         </span>
                       </div>

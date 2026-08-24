@@ -3,14 +3,18 @@ import { Link } from 'react-router-dom';
 
 export function GenericPage({ title, subtitle, description, ctaText, ctaTo }) {
   return (
-    <section className="bg-background py-16 md:py-24">
+    <section className="bg-background py-16 transition-colors dark:bg-slate-950 md:py-24">
       <div className="container-base px-6 md:px-8">
-        <div className="mx-auto max-w-4xl rounded-[2rem] border border-border bg-white p-12 shadow-[0_30px_80px_rgba(124,92,252,0.08)]">
+        <div className="mx-auto max-w-4xl rounded-[2rem] border border-border bg-white p-12 shadow-[0_30px_80px_rgba(124,92,252,0.08)] transition-colors dark:border-slate-800 dark:bg-slate-900">
           <div className="space-y-6 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-secondary/70">{title}</p>
-            <h1 className="text-4xl md:text-5xl font-semibold text-text-primary leading-tight">{title}</h1>
-            <p className="max-w-3xl mx-auto text-lg text-text-secondary leading-relaxed">{subtitle}</p>
-            {description && <p className="max-w-2xl mx-auto text-base text-text-secondary/90">{description}</p>}
+            <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Secure Her
+            </div>
+            <h1 className="text-4xl font-semibold leading-tight text-text-primary dark:text-slate-100 md:text-5xl">{title}</h1>
+            <p className="mx-auto max-w-3xl text-lg leading-relaxed text-text-secondary dark:text-slate-400">{subtitle}</p>
+            {description && (
+              <p className="mx-auto max-w-2xl text-base text-text-secondary dark:text-slate-400">{description}</p>
+            )}
             {ctaText && ctaTo && (
               <Link
                 to={ctaTo}

@@ -21,27 +21,30 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="bg-background py-16 transition-colors dark:bg-slate-950 md:py-24">
       <div className="container-base px-6 md:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-16 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+        <div className="mx-auto mb-16 max-w-3xl text-center animate-fade-in">
+          <h2 className="mb-4 text-3xl font-bold text-text-primary dark:text-slate-100 md:text-4xl">
             Why Secure Her
           </h2>
-          <p className="text-lg text-text-secondary">
+          <p className="text-lg text-text-secondary dark:text-slate-300">
             Built with care for your emotional and educational growth.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid gap-8 md:grid-cols-2">
           {features.map((feature, idx) => (
-            <div key={idx} className="p-6 bg-white rounded-[1.75rem] border border-border shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-              <div className="mb-4 h-12 w-12 rounded-2xl bg-primary/10 text-primary grid place-items-center text-xl">
+            <div
+              key={idx}
+              className="rounded-[1.75rem] border border-border bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div className="mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-xl text-primary dark:bg-primary/15">
                 •
               </div>
-              <h3 className="text-xl font-semibold text-text-primary mb-3">
+              <h3 className="mb-3 text-xl font-semibold text-text-primary dark:text-slate-100">
                 {feature.title}
               </h3>
-              <p className="text-text-secondary">
+              <p className="text-text-secondary dark:text-slate-300">
                 {feature.description}
               </p>
             </div>

@@ -2,10 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.png" />
+    <!-- favicon: type corrected from image/svg+xml to image/png -->
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6C63FF" />
     <title>Secure Her - Safe Space for Teenage Girls</title>
-    <meta name="description" content="Secure Her: A premium, safe, emotional + educational platform for teenage girls." />
+    <meta name="description" content="Secure Her: A premium, safe, emotional + educational platform for teenage girls. Learn digital safety through interactive scenarios, courses, and short video clips." />
+    <meta name="robots" content="index, follow" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Secure Her - Digital Safety Platform" />
+    <meta property="og:description" content="Empowering teenage girls with digital safety skills through interactive learning." />
+    <meta property="og:locale" content="en_US" />
+    <!-- Theme initialisation — runs before React to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

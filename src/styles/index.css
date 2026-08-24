@@ -12,7 +12,7 @@
   }
 
   body {
-    @apply bg-background text-text-primary;
+    @apply bg-background text-text-primary transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
       'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
       sans-serif;
@@ -21,23 +21,23 @@
   }
 
   h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-text-primary;
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-text-primary dark:text-slate-100;
   }
 
   h2 {
-    @apply text-3xl md:text-4xl font-bold leading-snug text-text-primary;
+    @apply text-3xl md:text-4xl font-bold leading-snug text-text-primary dark:text-slate-100;
   }
 
   h3 {
-    @apply text-xl md:text-2xl font-semibold leading-snug text-text-primary;
+    @apply text-xl md:text-2xl font-semibold leading-snug text-text-primary dark:text-slate-100;
   }
 
   h4 {
-    @apply text-lg font-semibold leading-relaxed text-text-primary;
+    @apply text-lg font-semibold leading-relaxed text-text-primary dark:text-slate-100;
   }
 
   p {
-    @apply text-base leading-relaxed text-text-secondary;
+    @apply text-base leading-relaxed text-text-secondary dark:text-slate-400;
   }
 
   a {
@@ -54,12 +54,38 @@
     animation: fade-in 0.9s ease-out both;
   }
 
+  .animate-slide-up {
+    animation: slide-up 0.7s ease-out both;
+  }
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }
 }
 
 @layer utilities {
+  /* bg-gradient-primary: used by ProgressBar */
+  .bg-gradient-primary {
+    background-image: linear-gradient(90deg, theme('colors.primary'), theme('colors.secondary'));
+  }
+
+  /* shadow utilities */
+  .shadow-soft {
+    box-shadow: 0 4px 24px rgba(108, 99, 255, 0.07), 0 1px 4px rgba(15, 23, 42, 0.06);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 0 1px rgba(108, 99, 255, 0.15), 0 8px 32px rgba(108, 99, 255, 0.18);
+  }
+
+  .shadow-card {
+    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 12px 40px rgba(108, 99, 255, 0.12), 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+
   .card-glow {
     box-shadow: 0 20px 60px rgba(124,92,252,0.10), 0 6px 20px rgba(108,99,255,0.06);
     border-radius: 1.25rem;
@@ -77,6 +103,33 @@
   .btn-gradient {
     @apply inline-flex rounded-full px-6 py-2.5 text-sm font-semibold text-white shadow-sm;
     background-image: linear-gradient(90deg, theme('colors.primary'), theme('colors.secondary'));
+  }
+
+  .cta-text-blink {
+    display: inline-block;
+    opacity: 0.18;
+    color: inherit;
+    animation: cta-text-blink 2s ease-in-out infinite;
+    will-change: opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .cta-text-blink:hover,
+  .cta-text-blink:focus-visible {
+    animation-play-state: paused;
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -100,6 +153,24 @@
   }
 }
 
+@keyframes cta-text-blink {
+  0% {
+    opacity: 0.18;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.18;
+  }
+  100% {
+    opacity: 0.18;
+  }
+}
+
 @layer components {
   .container-base {
     @apply max-w-7xl mx-auto;
@@ -110,10 +181,45 @@
   }
 
   .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-slate-950;
   }
 
   button {
     @apply transition-all duration-150;
+  }
+
+  /* Suspense loading fallback — theme-aware */
+  .suspense-fallback {
+    @apply flex min-h-[40vh] items-center justify-center text-sm font-medium text-text-secondary dark:text-slate-400;
+  }
+
+  /* text-display utility used in AboutPage hero */
+  .text-display {
+    @apply text-4xl font-bold leading-tight tracking-tight text-text-primary dark:text-slate-50 md:text-5xl lg:text-6xl;
+  }
+
+  /* text-caption utility used throughout */
+  .text-caption {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-text-tertiary dark:text-slate-400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-text-blink {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/*
+ * ReelViewer responsive height
+ * On desktop (lg+) the viewer lives in normal document flow and needs
+ * an explicit height so the flex snap container fills correctly.
+ * On mobile/tablet the viewer uses position:fixed so no height is needed
+ * — the top/bottom anchors define the height automatically.
+ */
+@media (min-width: 1024px) {
+  .reel-viewer-height {
+    height: calc(100dvh - 4rem);
   }
 }
